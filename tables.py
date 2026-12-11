@@ -294,15 +294,14 @@ def tum_analizi_calistir(dosya_yolu=None, hedef_sutun="ruzgar", min_gecikme=48):
                 ),
             })
 
-        if "yon" in test_df.columns:
-            fazla_mask = test_df["yon"] == "Enerji Fazlası"
-            acik_mask = test_df["yon"] == "Enerji Açığı"
-            tablo3_satirlar.append({
-                "Model": model_adi,
-                "Enerji Fazlası Saatlik Ort. Maliyet (TL)": round(float(np.mean(maliyet_serisi[fazla_mask])), 2),
-                "Enerji Açığı Saatlik Ort. Maliyet (TL)": round(float(np.mean(maliyet_serisi[acik_mask])), 2),
-                "Genel Saatlik Ort. Maliyet (TL)": round(float(np.mean(maliyet_serisi)), 2),
-            })
+        fazla_mask = test_df["tau_gercek"] > 0.5
+        acik_mask = test_df["tau_gercek"] <= 0.5
+        tablo3_satirlar.append({
+            "Model": model_adi,
+            "Enerji Fazlası Saatlik Ort. Maliyet (TL)": round(float(np.mean(maliyet_serisi[fazla_mask])), 2),
+            "Enerji Açığı Saatlik Ort. Maliyet (TL)": round(float(np.mean(maliyet_serisi[acik_mask])), 2),
+            "Genel Saatlik Ort. Maliyet (TL)": round(float(np.mean(maliyet_serisi)), 2),
+        })
 
     tablo1_df = pd.DataFrame(tablo1_satirlar)
     tablo2_df = pd.DataFrame(tablo2_satirlar)
